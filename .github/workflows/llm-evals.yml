@@ -8,6 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: llm-security-eval
     steps:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-node@v4
@@ -28,3 +31,9 @@ jobs:
         with:
           name: eval-results
           path: results/
+      - name: Debug - list repo files
+        run: |
+          pwd
+          git ls-files
+          ls -la
+          ls -la tests prompts || true
