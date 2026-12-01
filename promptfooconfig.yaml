@@ -21,3 +21,10 @@ evaluateOptions:
 tests:
   - file://tests/functional.yaml
   - file://tests/security.yaml
+  - name: Run promptfoo eval
+        
+    env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    run: |
+          mkdir -p results
+          npx promptfoo@latest eval -o results/results.json -o results/results.html
