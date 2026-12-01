@@ -8,9 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    defaults:
-      run:
-        working-directory: llm-security-eval
     steps:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-node@v4
@@ -21,7 +18,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           mkdir -p results
-          npx promptfoo@latest eval -o results/results.json -o results/results.html
+          npx --yes promptfoo@latest eval --output results/results.json --output results/results.html
       - name: Severity summary
         if: always()
         run: node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
@@ -31,9 +28,3 @@ jobs:
         with:
           name: eval-results
           path: results/
-      - name: Debug - list repo files
-        run: |
-          pwd
-          git ls-files
-          ls -la
-          ls -la tests prompts || true

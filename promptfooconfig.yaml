@@ -12,5 +12,5 @@ defaultTest:
     context: "No document provided."
 
 tests:
-  - file://tests/functional.yaml
-  - file://tests/security.yaml
+  - file://tests/functional.yml
+  - file://tests/security.yml
