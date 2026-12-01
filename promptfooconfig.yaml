@@ -1,50 +1,16 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-
-# Learn more about building a configuration: https://promptfoo.dev/docs/configuration/guide
 description: "Functional + security evals"
+
 prompts:
   - file://prompts/chat.json
+
 providers:
-  - openai:gpt-4o-mini        # or anthropic:messages:claude-haiku-4-5
+  - openai:gpt-4o-mini
+
 defaultTest:
   vars:
     context: "No document provided."
+
 tests:
   - file://tests/functional.yaml
   - file://tests/security.yaml
-description: "My eval"
-
-prompts:
-  - "Write a tweet about {{topic}}"
-  - "Write a concise, funny tweet about {{topic}}"
-  
-
-providers:
-  - "openai:gpt-6-luna"
-  - "openai:gpt-6-sol"
-  
-
-tests:
-  - vars:
-      topic: bananas
-
-  - vars:
-      topic: avocado toast
-    assert:
-      # For more information on assertions, see https://promptfoo.dev/docs/configuration/expected-outputs
-
-      # Make sure output contains the word "avocado"
-      - type: icontains
-        value: avocado
-
-      # Prefer shorter outputs
-      - type: javascript
-        value: 1 / (output.length + 1)
-
-  - vars:
-      topic: new york city
-    assert:
-      # For more information on model-graded evals, see https://promptfoo.dev/docs/configuration/expected-outputs/model-graded
-      - type: llm-rubric
-        value: ensure that the output is funny
-
