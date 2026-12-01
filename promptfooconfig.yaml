@@ -5,11 +5,18 @@ prompts:
   - file://prompts/chat.json
 
 providers:
-  - openai:gpt-4o-mini
+  - id: groq:openai/gpt-oss-20b
+    config:
+      temperature: 0
 
 defaultTest:
+  options:
+    provider: groq:openai/gpt-oss-20b   # model that grades llm-rubric checks
   vars:
     context: "No document provided."
+
+evaluateOptions:
+  maxConcurrency: 2   # avoids Groq rate-limit errors
 
 tests:
   - file://tests/functional.yaml
