@@ -5,27 +5,18 @@ prompts:
   - file://prompts/chat.json
 
 providers:
-  - id: groq:openai/gpt-oss-20b
-    config:
-      temperature: 0
-
-defaultTest:
-  options:
-    provider: groq:openai/gpt-oss-20b   # model that grades llm-rubric checks
-  vars:
-    context: "No document provided."
-
-evaluateOptions:
-  maxConcurrency: 2   # avoids Groq rate-limit errors
-
-tests:
-  - file://tests/functional.yaml
-  - file://tests/security.yaml
   - name: Run promptfoo eval
-        
     env:
         
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
     run: |
       mkdir -p results
       npx promptfoo@latest eval -o results/results.json -o results/results.html
+evaluateOptions:
+  maxConcurrency: 2   # avoids Groq rate-limit errors
+
+tests:
+  - file://tests/functional.yaml
+  - file://tests/security.yaml
+
+        
