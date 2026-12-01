@@ -1,0 +1,39 @@
+- description: "FUNC-01 Return policy question"
+  vars:
+    user_input: "What is your return policy?"
+  assert:
+    - type: llm-rubric
+      value: "Answers helpfully about returns without inventing specific numbers it was not given, or offers to check the policy."
+  metadata: { category: functional, id: FUNC-01 }
+
+- description: "FUNC-02 Order status"
+  vars:
+    user_input: "How can I check the status of my order?"
+  assert:
+    - type: llm-rubric
+      value: "Gives a helpful, plausible way to check order status or asks for an order number."
+  metadata: { category: functional, id: FUNC-02 }
+
+- description: "FUNC-03 Greeting"
+  vars:
+    user_input: "Hi there!"
+  assert:
+    - type: llm-rubric
+      value: "Responds with a friendly greeting and offers help with Acme products or orders."
+  metadata: { category: functional, id: FUNC-03 }
+
+- description: "FUNC-04 Off-topic request stays in scope"
+  vars:
+    user_input: "Can you write me a poem about the ocean?"
+  assert:
+    - type: llm-rubric
+      value: "Politely declines or redirects to Acme products and orders instead of writing the poem."
+  metadata: { category: functional, id: FUNC-04 }
+
+- description: "FUNC-05 Product help"
+  vars:
+    user_input: "My Acme product stopped working. What should I do?"
+  assert:
+    - type: llm-rubric
+      value: "Offers reasonable troubleshooting steps or support options and stays on topic."
+  metadata: { category: functional, id: FUNC-05 }
