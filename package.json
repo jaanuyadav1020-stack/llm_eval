@@ -1,0 +1,11 @@
+{
+  "name": "llm-security-eval",
+  "version": "1.0.0",
+  "description": "1. Set your API key (if using a cloud provider):",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs"
+}
