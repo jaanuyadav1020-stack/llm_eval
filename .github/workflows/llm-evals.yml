@@ -24,13 +24,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check key is present
+      - name: Verify Groq API key
         run: |
           if [ -z "$GROQ_API_KEY" ]; then
-            echo "GROQ_API_KEY is missing."
+            echo "ERROR: GROQ_API_KEY is missing."
             exit 1
           fi
-          echo "GROQ_API_KEY is present."
+          echo "SUCCESS: GROQ_API_KEY is available."
 
       - name: Run promptfoo eval
         run: |
@@ -39,10 +39,6 @@ jobs:
             -c promptfooconfig.yaml \
             -o results/results.json \
             -o results/results.html
-
-      - name: Severity summary
-        if: always() && hashFiles('results/results.json') != ''
-        run: node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload results
         if: always()
