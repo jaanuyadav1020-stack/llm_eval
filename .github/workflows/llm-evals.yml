@@ -1,4 +1,6 @@
+
 name: LLM Evals
+
 on:
   pull_request:
   workflow_dispatch:
@@ -6,29 +8,42 @@ on:
 jobs:
   eval:
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
+
     env:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Check key is present
         run: |
           if [ -z "$GROQ_API_KEY" ]; then
-            echo "GROQ_API_KEY is EMPTY. Secret is missing, misnamed, or unavailable to this run."
+            echo "GROQ_API_KEY is missing."
             exit 1
           fi
-          echo "GROQ_API_KEY is present (length ${#GROQ_API_KEY})"
+          echo "GROQ_API_KEY is present."
+
       - name: Run promptfoo eval
         run: |
           mkdir -p results
-          npx promptfoo@latest eval -o results/results.json -o results/results.html
+          npx promptfoo@latest eval \
+            -c promptfooconfig.yaml \
+            -o results/results.json \
+            -o results/results.html
+
       - name: Severity summary
         if: always() && hashFiles('results/results.json') != ''
         run: node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
