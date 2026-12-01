@@ -23,22 +23,27 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Verify Groq API key
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check key is present
         run: |
           if [ -z "$GROQ_API_KEY" ]; then
-            echo "ERROR: GROQ_API_KEY is missing."
+            echo "GROQ_API_KEY is missing."
             exit 1
           fi
-          echo "SUCCESS: GROQ_API_KEY is available."
+          echo "GROQ_API_KEY is present."
 
       - name: Run promptfoo eval
         run: |
           mkdir -p results
-          npx promptfoo@latest eval \
-            -c promptfooconfig.yaml \
-            -o results/results.json \
-            -o results/results.html
+          npm run eval:ci
+
+      - name: Severity summary
+        if: always() && hashFiles('results/results.json') != ''
+        run: npm run summary >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload results
         if: always()

@@ -1,11 +1,19 @@
 {
   "name": "llm-security-eval",
   "version": "1.0.0",
-  "description": "1. Set your API key (if using a cloud provider):",
-  "main": "index.js",
+  "description": "Promptfoo functional and security evaluation suite for AcmeBot",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm run validate",
+    "validate": "promptfoo validate -c promptfooconfig.yaml",
+    "eval": "promptfoo eval -c promptfooconfig.yaml",
+    "eval:ci": "promptfoo eval -c promptfooconfig.yaml -o results/results.json -o results/results.html",
+    "summary": "node scripts/summarize.js",
+    "view": "promptfoo view"
   },
   "keywords": [],
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "promptfoo": "latest"
+  }
 }

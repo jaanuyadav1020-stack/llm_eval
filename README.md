@@ -11,18 +11,29 @@ export GROQ_API_KEY=gsk_...
 # export GOOGLE_API_KEY=...
 ```
 
-2. Edit `promptfooconfig.yaml` to customize prompts, providers, and test cases.
+Copy `.env.example` to `.env` and set the key for your provider:
+
+```bash
+cp .env.example .env
+```
+
+2. Install dependencies and edit `promptfooconfig.yaml` to customize prompts, providers, and test cases.
+
+```bash
+npm install
+npm run validate
+```
 
 3. Run the evaluation:
 
 ```bash
-promptfoo eval
+npm run eval
 ```
 
 4. View results in your browser:
 
 ```bash
-promptfoo view
+npm run view
 ```
 
 ## Learn more
