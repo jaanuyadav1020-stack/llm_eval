@@ -8,19 +8,26 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+      - name: Check key is present
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "GROQ_API_KEY is EMPTY. Secret is missing, misnamed, or unavailable to this run."
+            exit 1
+          fi
+          echo "GROQ_API_KEY is present (length ${#GROQ_API_KEY})"
       - name: Run promptfoo eval
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           mkdir -p results
           npx promptfoo@latest eval -o results/results.json -o results/results.html
       - name: Severity summary
-        if: always()
+        if: always() && hashFiles('results/results.json') != ''
         run: node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
       - name: Upload results
         if: always()
@@ -28,3 +35,4 @@ jobs:
         with:
           name: eval-results
           path: results/
+          if-no-files-found: ignore
